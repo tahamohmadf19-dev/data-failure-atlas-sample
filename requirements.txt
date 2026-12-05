@@ -1,0 +1,24 @@
+# Data Failure Atlas (v1.1.0-rc1) — Public Sample (DFA-001 Only) Locked Runtime Requirements
+# Generated deterministically from authoritative uv.lock via `uv export --frozen`.
+# Exact locked versions (==) including transitive dependencies and PEP 508 platform/Python markers.
+# One-time online installation required; 100% offline execution thereafter (`pytest --disable-socket`).
+annotated-types==0.8.0
+colorama==0.4.6 ; sys_platform == 'win32'
+duckdb==1.5.6
+iniconfig==2.3.1
+narwhals==2.30.0
+numpy==2.4.6 ; python_full_version < '3.12'
+numpy==2.5.5 ; python_full_version >= '3.12'
+packaging==26.4
+pandas==2.3.3
+pluggy==1.7.0
+pyarrow==23.0.1
+pydantic==2.14.4
+pydantic-core==2.50.5
+pygments==2.21.0
+pytest==9.2.0
+pytest-socket==0.8.1
+python-dateutil==4.0.0
+pytz==2026.6
+typing-extensions==4.16.0
+typing-inspection==0.4.5

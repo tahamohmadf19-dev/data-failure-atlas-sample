@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 240" width="820" height="240">
+  <rect width="820" height="240" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="410" y="28" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A">DFA-001: Unsafe Direct Join Fan-Out vs. Pre-Aggregated Order-Grain Join</text>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="24" y="48" width="366" height="172" rx="6" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5"/>
+    <text x="207" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#991B1B">BROKEN: Direct LEFT JOIN (Fan-Out)</text>
+    <rect x="42" y="84" width="130" height="52" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+    <text x="107" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">orders (1 row)</text>
+    <text x="107" y="122" text-anchor="middle" font-size="10" fill="#334155">ORD-42 | $100.00</text>
+    <rect x="220" y="84" width="152" height="66" rx="4" fill="#FFFFFF" stroke="#EF4444"/>
+    <text x="296" y="102" text-anchor="middle" font-size="10" font-weight="700" fill="#991B1B">campaigns (3 rows)</text>
+    <text x="296" y="118" text-anchor="middle" font-size="9.5" fill="#334155">ORD-42 | CMP-EMA-01</text>
+    <text x="296" y="132" text-anchor="middle" font-size="9.5" fill="#334155">ORD-42 | CMP-PAI-02</text>
+    <text x="296" y="145" text-anchor="middle" font-size="9.5" fill="#334155">ORD-42 | CMP-AFF-03</text>
+    <line x1="172" y1="110" x2="220" y2="110" stroke="#EF4444" stroke-width="2"/>
+    <rect x="42" y="164" width="330" height="40" rx="4" fill="#FEE2E2" stroke="#DC2626"/>
+    <text x="207" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">SUM(net_amount_minor) = $300.00 (3x Silent Inflation)</text>
+    <text x="207" y="197" text-anchor="middle" font-size="9.5" fill="#7F1D1D">Zero SQL errors raised; row count silently multiplied</text>
+
+    <rect x="430" y="48" width="366" height="172" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+    <text x="613" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">FIXED: Pre-Aggregate to order_id Grain</text>
+    <rect x="448" y="84" width="130" height="52" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+    <text x="513" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="#0F172A">orders (1 row)</text>
+    <text x="513" y="122" text-anchor="middle" font-size="10" fill="#334155">ORD-42 | $100.00</text>
+    <rect x="616" y="84" width="162" height="52" rx="4" fill="#FFFFFF" stroke="#10B981"/>
+    <text x="697" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="#065F46">CTE @ order_id (1 row)</text>
+    <text x="697" y="122" text-anchor="middle" font-size="9.5" fill="#334155">ORD-42 | touches = 3</text>
+    <line x1="578" y1="110" x2="616" y2="110" stroke="#10B981" stroke-width="2"/>
+    <rect x="448" y="164" width="330" height="40" rx="4" fill="#D1FAE5" stroke="#059669"/>
+    <text x="613" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">SUM(net_amount_minor) = $100.00 (Exact Delta = 0)</text>
+    <text x="613" y="197" text-anchor="middle" font-size="9.5" fill="#064E3B">BIGINT minor-unit currency conservation verified</text>
+  </g>
+</svg>

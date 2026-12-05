@@ -1,0 +1,28 @@
+MIT License (Public Sample Code — Case DFA-001 Only)
+
+Copyright (c) 2026 Data Failure Atlas Project
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files in the public DFA-001
+sample distribution (the "Sample Software"), to deal in the Sample Software
+without restriction, including without limitation the rights to use, copy,
+modify, merge, publish, distribute, sublicense, and/or sell copies of the
+Sample Software, and to permit persons to whom the Sample Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Sample Software.
+
+THE SAMPLE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Scope Notice: This MIT license applies strictly to the source code, SQL queries,
+synthetic data generator scripts, and pytest suites of the public sample case
+(DFA-001). Narrative prose, diagrams, and paid cases (DFA-002 through DFA-005)
+are governed by separate licenses (LICENSE-SAMPLE-CONTENT and
+LICENSE-COMMERCIAL-CONTENT).

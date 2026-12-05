@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Failure Atlas — Free Interactive Demo (DFA-001)</title>
+  <meta name="description" content="Data Failure Atlas Offline Interactive Incident Studio — Investigate, Diagnose, Fix, and Verify silent data and ML pipeline failures without backend or internet." />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="studio.css" />
+</head>
+<body>
+  <a class="skip-link" href="#workbench-main">Skip to incident workbench</a>
+
+  <header class="studio-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a class="brand-mark" href="../README.md">
+          <img src="assets/dfa-mark.svg" alt="" width="28" height="28" />
+          <span>DATA FAILURE ATLAS · STUDIO</span>
+        </a>
+        <span id="edition-badge" class="edition-pill">OFFLINE STUDIO</span>
+      </div>
+      <div class="header-controls">
+        <div class="progress-chip" aria-label="Overall studio progress">
+          <span id="overall-progress-label">0/0 labs · 0%</span>
+          <span class="progress-bar-mini" aria-hidden="true"><span id="overall-progress-fill" style="width: 0%;"></span></span>
+        </div>
+        <button type="button" id="btn-theme" class="btn btn-header" aria-pressed="false">Dark Mode</button>
+        <button type="button" id="btn-export" class="btn btn-header">Export JSON</button>
+        <button type="button" id="btn-import" class="btn btn-header">Import JSON</button>
+        <input type="file" id="input-import-file" accept=".json,application/json" class="sr-only" aria-label="Import saved studio progress JSON file" />
+        <button type="button" id="btn-reset-all" class="btn btn-header">Reset All</button>
+        <a class="btn btn-header" href="../README.md">Product Overview</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="status-strip" role="status" aria-live="polite">
+    <span id="status-message" class="status-message">Initializing offline studio...</span>
+    <span>Zero backend · Works offline &amp; under <code>file://</code> · No Python required to explore</span>
+  </div>
+
+  <div class="studio-shell">
+    <aside class="studio-sidebar" aria-label="Laboratory and stage navigation">
+      <section class="panel">
+        <h2 class="panel-title">Laboratories</h2>
+        <ul id="lab-nav-list" class="lab-list"></ul>
+      </section>
+      <section class="panel">
+        <h2 class="panel-title">7 Forensic Stages</h2>
+        <ol id="stage-nav-list" class="stage-list"></ol>
+      </section>
+      <section class="panel">
+        <h2 class="panel-title">Authoritative Local Lab</h2>
+        <div id="local-links-box"></div>
+      </section>
+    </aside>
+
+    <main id="workbench-main" class="workbench" tabindex="-1"></main>
+  </div>
+
+  <noscript>
+    <div class="studio-shell">
+      <div class="stage-card">
+        <h2>JavaScript Required for Interactive Studio</h2>
+        <p>Enable JavaScript locally to use the interactive incident studio, or read the static Casebook PDF / EPUB and run the Python laboratories directly via <code>pytest --disable-socket</code>.</p>
+      </div>
+    </div>
+  </noscript>
+
+  <script src="data/demo_catalog.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

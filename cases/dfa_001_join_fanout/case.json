@@ -1,0 +1,111 @@
+{
+  "case_id": "DFA-001",
+  "slug": "dfa_001_join_fanout",
+  "case_title": "Silent One-to-Many Join Fan-Out and Currency-Aware Revenue Inflation",
+  "version": "1.0.0",
+  "distribution_tier": "public_sample",
+  "synthetic_data_notice": "100% synthetic e-commerce order, campaign attribution, refund, and shipment datasets generated deterministically via seeded NumPy; not derived from any real company or customer.",
+  "target_competency": {
+    "roles": ["Data Engineer", "Analytics Engineer"],
+    "level": "Mid-Level (1-4 years)",
+    "skills": [
+      "SQL Join Grain Verification",
+      "Currency-Aware Exact Monetary Reconciliation",
+      "DuckDB Analytical SQL Diagnostics",
+      "Automated Pytest Invariant Guardrails"
+    ]
+  },
+  "engineering_context": {
+    "domain": "Synthetic Multi-Currency E-Commerce Order & Marketing Attribution Pipeline",
+    "stack": ["Python 3.12", "DuckDB", "pandas", "PyArrow", "Pydantic", "pytest"]
+  },
+  "problem_statement": "A daily finance rollup joins an order-grain fact table against a marketing campaign attribution table to report daily net revenue by currency and campaign presence. When overlapping promotional campaigns attach multiple attribution rows to a single order, the SQL LEFT JOIN silently multiplies order rows and inflates net revenue across USD, EUR, and GBP with zero runtime errors.",
+  "synthetic_input_data": {
+    "generator": "generate_data.py",
+    "random_seed": 20260101,
+    "tables": [
+      {
+        "name": "orders.parquet",
+        "grain": "1 row per order_id",
+        "primary_key": ["order_id"],
+        "schema": {
+          "order_id": "VARCHAR NOT NULL",
+          "order_date": "DATE NOT NULL",
+          "currency": "VARCHAR(3) NOT NULL IN {USD, EUR, GBP}",
+          "net_amount_minor": "BIGINT NOT NULL >= 0"
+        }
+      },
+      {
+        "name": "campaign_attributions.parquet",
+        "grain": "1 row per (order_id, campaign_id); intentionally non-unique on order_id",
+        "primary_key": ["order_id", "campaign_id"],
+        "schema": {
+          "order_id": "VARCHAR NOT NULL",
+          "campaign_id": "VARCHAR NOT NULL",
+          "channel": "VARCHAR NOT NULL",
+          "touch_weight_bps": "INTEGER NOT NULL"
+        }
+      }
+    ]
+  },
+  "data_grain_and_invariants": [
+    "Source orders table grain MUST be unique on order_id with non-null currency and exact integer BIGINT net_amount_minor >= 0.",
+    "Exact Currency-Aware Money Conservation: for every currency c in {USD, EUR, GBP}, SUM(reported.net_amount_minor) == SUM(orders.net_amount_minor) with zero tolerance.",
+    "Cardinality Preservation: total reported order_count across output rows MUST equal COUNT(DISTINCT orders.order_id)."
+  ],
+  "expected_correct_behavior": "Daily currency revenue rollup preserves exact order-level monetary sums per currency and exact unique order counts, regardless of how many marketing campaigns touch an order.",
+  "reproducible_failure": {
+    "entrypoint": "broken_pipeline.py::run_broken_daily_revenue",
+    "failure_mode": "Silent row multiplication via unvalidated LEFT JOIN on non-unique right-hand key order_id"
+  },
+  "observable_symptoms": [
+    "Daily reported net revenue exceeds independent payment-ledger settlement totals in USD, EUR, and GBP while pipeline logs report 100% success.",
+    "Post-join intermediate row count exceeds COUNT(DISTINCT order_id) in orders.",
+    "Orders associated with overlapping seasonal and coupon campaigns appear multiple times in downstream sums."
+  ],
+  "diagnostic_process": [
+    "Compare pre-join orders exact integer minor-unit totals per currency against post-join rollup totals.",
+    "Profile join-key cardinality on campaign_attributions: compare COUNT(*) vs COUNT(DISTINCT order_id) and compute max rows per order_id.",
+    "Inspect specific fanned-out order_ids to identify multi-touch overlapping campaign records causing row multiplication."
+  ],
+  "root_cause": "Joining an order-grain fact table directly to a multi-touch (order_id, campaign_id) attribution bridge without collapsing the right-hand side to order_id grain or enforcing pre/post-join monetary conservation assertions.",
+  "corrected_implementation": {
+    "entrypoint": "fixed_pipeline.py::run_fixed_daily_revenue",
+    "pattern": "Validate left-table PK grain, pre-aggregate campaign_attributions strictly to 1 row per order_id (computing campaign_touch_count and deterministic primary_channel), perform verified LEFT JOIN, and assert exact currency-by-currency integer minor-unit reconciliation."
+  },
+  "automated_test_cases": [
+    "tests/test_data_integrity.py",
+    "tests/test_diagnostics_sql.py",
+    "tests/test_reproduces_failure.py",
+    "tests/test_fixed_pipeline.py",
+    "tests/test_edge_cases.py",
+    "tests/test_mutation_detection.py",
+    "tests/test_exercise_solution.py"
+  ],
+  "prevention_strategy": [
+    "Declare explicit table grain in data contracts and enforce PK uniqueness before analytical joins.",
+    "Add automated exact integer currency-aware reconciliation gates comparing pre-join and post-join sums in CI and production pipelines.",
+    "Pre-aggregate many-to-one bridge tables to target fact grain inside CTEs before joining."
+  ],
+  "engineering_trade_offs": [
+    "Pre-aggregating to order grain protects finance totals at low compute cost, whereas full multi-touch marketing attribution requires separate fractional basis-point allocation tables so finance and marketing metrics never share an unsafe join.",
+    "Enforcing runtime reconciliation assertions adds a tiny O(N) aggregation pass (~milliseconds in DuckDB) in exchange for halting silent financial corruption immediately."
+  ],
+  "practical_exercise": {
+    "file": "exercise.py",
+    "prompt": "Fix a broken multi-currency refund reconciliation pipeline where joining refund_id rows against multi-leg shipment_legs silently inflates total refunded minor units across USD, EUR, and GBP."
+  },
+  "verified_solution": {
+    "file": "solution.py",
+    "test_file": "tests/test_exercise_solution.py"
+  },
+  "references": [
+    "DuckDB SQL Documentation: Joins and Aggregations (https://duckdb.org/docs/)",
+    "Kimball & Ross, The Data Warehouse Toolkit (Fact Table Grain Declaration)"
+  ],
+  "software_compatibility_and_licensing": {
+    "python": ">=3.11,<3.14",
+    "code_license": "MIT (LICENSE-SAMPLE-CODE)",
+    "content_license": "CC BY-NC-ND 4.0 (LICENSE-SAMPLE-CONTENT)"
+  }
+}

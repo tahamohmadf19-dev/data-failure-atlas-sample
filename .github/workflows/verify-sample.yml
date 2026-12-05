@@ -1,0 +1,25 @@
+name: Verify DFA-001 Public Sample Offline
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+
+jobs:
+  verify-sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact locked requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run 17 DFA-001 tests offline (--disable-socket)
+        run: pytest --disable-socket -v
+      - name: Verify synthetic fixtures & semantic digests
+        run: python run_labs.py --all

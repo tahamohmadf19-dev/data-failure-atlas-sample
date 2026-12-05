@@ -1,0 +1,99 @@
+/* Data Failure Atlas — Design System Tokens v1.1 (Zero-CDN, WCAG 2.2 AA Verified) */
+:root {
+  /* Color Palette — Light Editorial Precision Theme */
+  --dfa-canvas: #F8FAFC;
+  --dfa-surface: #FFFFFF;
+  --dfa-surface-alt: #F1F5F9;
+  --dfa-surface-code: #0F172A;
+  --dfa-ink: #0F172A;
+  --dfa-ink-secondary: #334155;
+  --dfa-ink-muted: #475569;
+  --dfa-border: #CBD5E1;
+  --dfa-border-strong: #94A3B8;
+
+  /* Brand & Semantic Signal Colors (all text pairings >= 4.5:1 AA) */
+  --dfa-navy: #0B1220;
+  --dfa-navy-surface: #111A2E;
+  --dfa-navy-border: #263552;
+  --dfa-accent: #B45309;
+  --dfa-accent-bright: #F59E0B;
+  --dfa-accent-soft: #FEF3C7;
+  --dfa-primary: #1D4ED8;
+  --dfa-primary-hover: #1E40AF;
+  --dfa-primary-soft: #EFF6FF;
+  --dfa-success: #047857;
+  --dfa-success-soft: #ECFDF5;
+  --dfa-danger: #B91C1C;
+  --dfa-danger-soft: #FEF2F2;
+  --dfa-info: #0369A1;
+  --dfa-info-soft: #F0F9FF;
+
+  /* Typography */
+  --dfa-font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  --dfa-font-mono: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale */
+  --dfa-text-xs: 0.75rem;
+  --dfa-text-sm: 0.875rem;
+  --dfa-text-base: 1rem;
+  --dfa-text-lg: 1.125rem;
+  --dfa-text-xl: 1.35rem;
+  --dfa-text-2xl: 1.75rem;
+  --dfa-text-3xl: 2.35rem;
+
+  /* Spacing Scale (4px base) */
+  --dfa-sp-1: 4px;
+  --dfa-sp-2: 8px;
+  --dfa-sp-3: 12px;
+  --dfa-sp-4: 16px;
+  --dfa-sp-5: 20px;
+  --dfa-sp-6: 24px;
+  --dfa-sp-8: 32px;
+  --dfa-sp-10: 40px;
+  --dfa-sp-12: 48px;
+  --dfa-sp-16: 64px;
+
+  /* Radius & Elevation */
+  --dfa-radius-sm: 6px;
+  --dfa-radius-md: 10px;
+  --dfa-radius-lg: 14px;
+  --dfa-shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.06);
+  --dfa-shadow-md: 0 8px 24px rgba(11, 18, 32, 0.08);
+  --dfa-focus-ring: 0 0 0 3px rgba(29, 78, 216, 0.45);
+}
+
+[data-theme="dark"] {
+  --dfa-canvas: #0B1220;
+  --dfa-surface: #111A2E;
+  --dfa-surface-alt: #18243D;
+  --dfa-surface-code: #070C16;
+  --dfa-ink: #F1F5F9;
+  --dfa-ink-secondary: #CBD5E1;
+  --dfa-ink-muted: #94A3B8;
+  --dfa-border: #263552;
+  --dfa-border-strong: #3B4F75;
+  --dfa-accent: #FBBF24;
+  --dfa-accent-bright: #F59E0B;
+  --dfa-accent-soft: #312107;
+  --dfa-primary: #60A5FA;
+  --dfa-primary-hover: #93C5FD;
+  --dfa-primary-soft: #102446;
+  --dfa-success: #34D399;
+  --dfa-success-soft: #062C22;
+  --dfa-danger: #F87171;
+  --dfa-danger-soft: #361015;
+  --dfa-info: #38BDF8;
+  --dfa-info-soft: #0B253B;
+  --dfa-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --dfa-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --dfa-focus-ring: 0 0 0 3px rgba(96, 165, 250, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,16 @@
+[project]
+name = "data-failure-atlas-lab"
+version = "1.1.0rc1"
+description = "Data Failure Atlas — Offline-First Reproducible Failure Laboratories"
+requires-python = ">=3.11,<3.14"
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["cases"]
+python_files = ["test_*.py"]
+addopts = ["-ra", "--strict-markers", "--import-mode=importlib"]
+markers = [
+    "offline: verifies execution without network socket access",
+    "mutation: verifies regression suite fails when defect is intentionally reintroduced",
+    "edge_case: verifies duplicate, null, unmatched, and empty input handling",
+]

@@ -1,0 +1,78 @@
+{
+  "broken_metrics": {
+    "campaign_attribution_rows": 2865,
+    "excess_fanned_rows": 923,
+    "inflation_minor_by_currency": {
+      "EUR": 5305196,
+      "GBP": 2343218,
+      "USD": 13397047
+    },
+    "inflation_pct_by_currency": {
+      "EUR": 39.37,
+      "GBP": 28.98,
+      "USD": 38.42
+    },
+    "multi_touch_order_count": 735,
+    "reported_net_minor_by_currency": {
+      "EUR": 18781786,
+      "GBP": 10430026,
+      "USD": 48269171
+    },
+    "reported_order_rows": 3323,
+    "source_order_count": 2400,
+    "true_net_minor_by_currency": {
+      "EUR": 13476590,
+      "GBP": 8086808,
+      "USD": 34872124
+    }
+  },
+  "case_id": "DFA-001",
+  "dataset_semantic_digests": {
+    "campaign_attributions": "9fd199fa0ceb3b6b5f462498e702b498b38a1aa5c6397a4c63196daab1bed4bf",
+    "orders": "4bc73143603eb80783360c04667600936f9b88ca9313a4e772eaa1b950c1f897",
+    "refunds": "788b22b4d7000b9c18756322caf5b28a8d973c1bf3abd9d6605406440dc18a50",
+    "shipment_legs": "86fd0cc874d88f34246512895e228eda60a87004fc11153a7a58c2567367cc9c"
+  },
+  "exercise_solution_metrics": {
+    "broken_starter_refund_minor_by_currency": {
+      "EUR": 2575905,
+      "GBP": 1579688,
+      "USD": 5034150
+    },
+    "multi_leg_refund_count": 134,
+    "refund_count": 450,
+    "shipment_leg_rows": 547,
+    "solution_refund_minor_by_currency": {
+      "EUR": 1639314,
+      "GBP": 1117459,
+      "USD": 3790802
+    },
+    "true_refund_minor_by_currency": {
+      "EUR": 1639314,
+      "GBP": 1117459,
+      "USD": 3790802
+    },
+    "unshipped_refund_count": 77
+  },
+  "exercise_solution_passed": true,
+  "fixed_metrics": {
+    "attributed_order_count": 1942,
+    "delta_minor_by_currency": {
+      "EUR": 0,
+      "GBP": 0,
+      "USD": 0
+    },
+    "net_minor_by_currency": {
+      "EUR": 13476590,
+      "GBP": 8086808,
+      "USD": 34872124
+    },
+    "order_count": 2400,
+    "total_campaign_touches": 2865
+  },
+  "generated_by": "dfa_core.runner (live execution)",
+  "invariants_broken_detected": true,
+  "invariants_fixed_passed": true,
+  "random_seed": 20260101,
+  "slug": "dfa_001_join_fanout"
+}
