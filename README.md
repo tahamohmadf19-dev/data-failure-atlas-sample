@@ -33,7 +33,11 @@ python run_labs.py --all
 
 ## Full Commercial Edition
 The complete five-lab commercial **Data Failure Atlas Training Kit** adds four additional failure laboratories (Temporal ML Leakage with 14-day delayed labels, Non-Idempotent CDC Replay, Silent Schema Drift & Float64 18-Digit ID Truncation, and 25-Hour DST Timezone Skew), the complete 5-lab Offline Interactive Incident Studio, 56-page PDF/EPUB Casebook, and printable Playbooks under separate commercial single-buyer licenses.
-*(Storefront & website URLs will be added here only after authorized launch.)*
+
+- [View the full training kit on Gumroad](https://tahamo51.gumroad.com/l/data-failure-atlas?utm_source=github&utm_medium=sample_readme&utm_campaign=dfa_sample) — review the current price, included files and license before buying.
+- [Explore the product page](https://offline-engineering-hub.pages.dev/products/data-failure-atlas/index.html?utm_source=github&utm_medium=sample_readme&utm_campaign=dfa_sample).
+
+The public sample remains free. The commercial kit is a separate purchase; it is not required to run this repository's sample lab.
 
 ## Licensing (Public Sample Only)
 - **Code (`cases/dfa_001_join_fanout/**`, `src/dfa_core/**`, `run_labs.py`):** Standard OSI MIT License (`LICENSE-SAMPLE-CODE`).
